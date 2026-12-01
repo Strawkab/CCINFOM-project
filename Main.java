@@ -47,10 +47,7 @@ public class Main
 
         switch (choice) 
         {
-            case 1 -> 
-            {
-                // Contractor Management
-            }
+            case 1 -> CONTRACTOR_MANAGER.run();
             case 2 -> roadAssetMenu();
             case 3 -> 
             {
