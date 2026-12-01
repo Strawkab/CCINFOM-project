@@ -1,10 +1,11 @@
 import java.util.Scanner;
 
-public class MainMenu {
+public class Main {
     private final Scanner SCANNER = new Scanner(System.in);
+    private final HazardManager HAZARD_MANAGER = new HazardManager();
     
     public static void main(String[] args) {
-        new MainMenu().run();
+        new Main().run();
     }
 
     private void run() {
@@ -31,7 +32,7 @@ public class MainMenu {
                 // Road-asset Management
             }
             case 3 -> {
-                // Hazard Management
+                hazardMenu();
             }
             case 4 -> {
                 // Work-log Management
@@ -50,5 +51,9 @@ public class MainMenu {
             System.out.println("Invalid input. Please enter an integer.");
             return getUserInt();
         }
+    }
+    
+    private void hazardMenu() {
+
     }
 }
