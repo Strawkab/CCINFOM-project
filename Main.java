@@ -1,7 +1,4 @@
-import java.util.Scanner;
-
 public class Main {
-    private final Scanner SCANNER = new Scanner(System.in);
     private final HazardManager HAZARD_MANAGER = new HazardManager();
     
     public static void main(String[] args) {
@@ -22,7 +19,7 @@ public class Main {
         System.out.println("4. Work-log Management");
         System.out.println("5. Exit");
         System.out.print("Enter your choice: ");
-        choice = getUserInt();
+        choice = InputHelper.getInt("Enter your choice: ");
 
         switch (choice) {
             case 1 -> {
@@ -32,7 +29,7 @@ public class Main {
                 // Road-asset Management
             }
             case 3 -> {
-                hazardMenu();
+                HAZARD_MANAGER.run();
             }
             case 4 -> {
                 WorkLogManagement workLogs =
@@ -45,18 +42,5 @@ public class Main {
         }
  
         }
-    }
-    
-    private int getUserInt() {
-        try {
-            return Integer.parseInt(this.SCANNER.nextLine().trim());
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid input. Please enter an integer.");
-            return getUserInt();
-        }
-    }
-    
-    private void hazardMenu() {
-
     }
 }
