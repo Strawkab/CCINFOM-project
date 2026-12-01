@@ -20,6 +20,7 @@ public class Main
     private final WorkOrderDAO workOrderDAO = new WorkOrderDAO();
     private final BridgeCheckDAO bridgeCheckDAO = new BridgeCheckDAO();
     private final Report2DAO report2DAO = new Report2DAO();
+    private final ContractorManager CONTRACTOR_MANAGER = new ContractorManager();
 
     public static void main(String[] args) 
     {
