@@ -14,6 +14,7 @@ import java.util.List;
 public class Main 
 {
     private final HazardManager HAZARD_MANAGER = new HazardManager();
+    private final Scanner SCANNER = new Scanner(System.in);
     private final RoadDAO roadDAO = new RoadDAO();
     private final WorkOrderDAO workOrderDAO = new WorkOrderDAO();
     private final BridgeCheckDAO bridgeCheckDAO = new BridgeCheckDAO();
