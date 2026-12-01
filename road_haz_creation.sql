@@ -112,7 +112,7 @@ COLLATE = utf8mb4_0900_ai_ci;
 -- Table `G07_roadhaz`.`hazard`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `G07_roadhaz`.`hazard` (
-  `hazardno` VARCHAR(16) NOT NULL,
+  `hazardno` int AUTO_INCREMENT NOT NULL,
   `roadno` VARCHAR(12) NOT NULL,
   `reportdt` DATE NOT NULL,
   `reporter` VARCHAR(100) NOT NULL,
@@ -138,7 +138,7 @@ COLLATE = utf8mb4_0900_ai_ci;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `G07_roadhaz`.`workorder` (
   `workno` VARCHAR(16) NOT NULL,
-  `hazardno` VARCHAR(16) NOT NULL,
+  `hazardno` int NOT NULL,
   `contno` VARCHAR(12) NOT NULL,
   `issuedt` DATE NOT NULL,
   `targetdt` DATE NOT NULL,
@@ -211,7 +211,7 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `G07_roadhaz`.`assessment` (
   `assessmentno` VARCHAR(16) NOT NULL,
-  `hazardno` VARCHAR(16) NOT NULL,
+  `hazardno` int NOT NULL,
   `severity` ENUM('Unassessed', 'Low', 'Moderate', 'High') NOT NULL DEFAULT 'Unassessed',
   `inspdate` DATE NOT NULL,
   `inspby` VARCHAR(100) NOT NULL,
