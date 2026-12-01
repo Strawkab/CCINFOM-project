@@ -116,14 +116,13 @@ public class Main
                     System.out.print("Landmark: ");
                     String landmark = InputHelper.readLine("").trim();
                     System.out.print("Asset Type (Roadway or Bridge): ");
-                    Road.AssetType type = Road.AssetType.valueOf(InputHelper.readLine("").trim());
+                    Road.assetType type = Road.assetType.valueOf(SCANNER.nextLine().trim());
 
                     Road road = new Road(roadNo, roadName, brgyCode, brgyName, landmark, type);
-                    
-                    if (type == Road.AssetType.Roadway) 
+                    if (type == Road.assetType.Roadway) 
                     {
                         System.out.print("Surface (Asphalt, Concrete, Gravel): ");
-                        road.setSurface(Road.SurfaceType.valueOf(InputHelper.readLine("").trim()));
+                        road.setSurface(Road.surfaceType.valueOf(SCANNER.nextLine().trim()));
                         int lanes = InputHelper.getInt("Lanes: ");
                         road.setLanes(lanes);
                     } 
@@ -131,9 +130,9 @@ public class Main
                     else 
                     {
                         System.out.print("Span (m): ");
-                        road.setSpanm(new BigDecimal(InputHelper.readLine("").trim()));
+                        road.setSpanm(new BigDecimal(SCANNER.nextLine().trim()));
                         System.out.print("Bridge Material (Composite, Concrete, Steel): ");
-                        road.setBridgemt(Road.BridgeMaterial.valueOf(InputHelper.readLine("").trim()));
+                        road.setBridgemt(Road.bridgeMaterial.valueOf(SCANNER.nextLine().trim()));
                     }
 
                     if (roadDAO.addRoad(road)) 
@@ -216,18 +215,30 @@ public class Main
         System.out.println("\n<<< Hazard Reports by Road Asset >>>");
         System.out.print("Start Date (YYYY-MM-DD): ");
         
-        LocalDate startDate = LocalDate.parse(InputHelper.readLine("").trim());
+        LocalDate startDate = LocalDate.parse(SCANNER.nextLine().trim());
         System.out.print("End Date (YYYY-MM-DD): ");
-        
-        LocalDate endDate = LocalDate.parse(InputHelper.readLine("").trim());
+        LocalDate endDate = LocalDate.parse(SCANNER.nextLine().trim());
         int minCount = InputHelper.getInt("Minimum Hazard Count: ");
 
-        Report2Filter filter = new Report2Filter(startDate, endDate, minCount);
+        System.out.print("Asset Type (Roadway, Bridge, or blank/ALL): ");
+        String assetTypeInput = SCANNER.nextLine().trim();
+        String optionalAssetType = null;
+        if (!assetTypeInput.isEmpty()) 
+            optionalAssetType = assetTypeInput;
+
+        System.out.print("Road No (or blank): ");
         
-        List<Report2Show> rows = report2DAO.getReport2(filter);
+        String roadNoInput = SCANNER.nextLine().trim();
+        String optionalRoadNumber = null;
+        if (!roadNoInput.isEmpty())
+            optionalRoadNumber = roadNoInput;
+
+        Report2Filter filter = new Report2Filter();
+        List<Report2Show> rows = filter.getRefinedReport2(
+            startDate, endDate, minCount, optionalAssetType, optionalRoadNumber
+        );
         
-        for (Report2Show row : rows) 
-        {
+        for (Report2Show row : rows) {
             System.out.println(row);
         }
     }
