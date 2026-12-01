@@ -10,12 +10,10 @@ import com.roadhazard.model.WorkOrder;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Scanner;
 
 public class Main 
 {
     private final HazardManager HAZARD_MANAGER = new HazardManager();
-    private final Scanner SCANNER = new Scanner(System.in);
     private final RoadDAO roadDAO = new RoadDAO();
     private final WorkOrderDAO workOrderDAO = new WorkOrderDAO();
     private final BridgeCheckDAO bridgeCheckDAO = new BridgeCheckDAO();
@@ -44,7 +42,7 @@ public class Main
         System.out.println("5. Hazard Reports by Road Asset (Report 2)");
         System.out.println("6. Exit");
         System.out.print("Enter your choice: ");
-        choice = InputHelper.getInt("Enter your choice: ");
+        choice = InputHelper.getInt("Enter your choice: ", 1, 6);
 
         switch (choice) 
         {
@@ -57,7 +55,7 @@ public class Main
             case 4 -> 
             {
                 WorkLogManagement workLogs =
-                new WorkLogManagement(SCANNER);
+                new WorkLogManagement();
 
                 workLogs.run();
             }
@@ -89,7 +87,7 @@ public class Main
                 case 1 -> 
                 {
                     System.out.print("Road name keyword (or blank): ");
-                    String name = SCANNER.nextLine().trim();
+                    String name = InputHelper.readLine("").trim();
                     String nameFilter = null;
                     
                     if (!name.isEmpty()) 
@@ -108,24 +106,24 @@ public class Main
                 case 2 -> 
                 {
                     System.out.print("Road Number: ");
-                    String roadNo = SCANNER.nextLine().trim();
+                    String roadNo = InputHelper.readLine("").trim();
                     System.out.print("Road Name: ");
-                    String roadName = SCANNER.nextLine().trim();
+                    String roadName = InputHelper.readLine("").trim();
                     System.out.print("Barangay Code: ");
-                    String brgyCode = SCANNER.nextLine().trim();
+                    String brgyCode = InputHelper.readLine("").trim();
                     System.out.print("Barangay Name: ");
-                    String brgyName = SCANNER.nextLine().trim();
+                    String brgyName = InputHelper.readLine("").trim();
                     System.out.print("Landmark: ");
-                    String landmark = SCANNER.nextLine().trim();
+                    String landmark = InputHelper.readLine("").trim();
                     System.out.print("Asset Type (Roadway or Bridge): ");
-                    Road.AssetType type = Road.AssetType.valueOf(SCANNER.nextLine().trim());
+                    Road.AssetType type = Road.AssetType.valueOf(InputHelper.readLine("").trim());
 
                     Road road = new Road(roadNo, roadName, brgyCode, brgyName, landmark, type);
                     
                     if (type == Road.AssetType.Roadway) 
                     {
                         System.out.print("Surface (Asphalt, Concrete, Gravel): ");
-                        road.setSurface(Road.SurfaceType.valueOf(SCANNER.nextLine().trim()));
+                        road.setSurface(Road.SurfaceType.valueOf(InputHelper.readLine("").trim()));
                         int lanes = InputHelper.getInt("Lanes: ");
                         road.setLanes(lanes);
                     } 
@@ -133,9 +131,9 @@ public class Main
                     else 
                     {
                         System.out.print("Span (m): ");
-                        road.setSpanm(new BigDecimal(SCANNER.nextLine().trim()));
+                        road.setSpanm(new BigDecimal(InputHelper.readLine("").trim()));
                         System.out.print("Bridge Material (Composite, Concrete, Steel): ");
-                        road.setBridgemt(Road.BridgeMaterial.valueOf(SCANNER.nextLine().trim()));
+                        road.setBridgemt(Road.BridgeMaterial.valueOf(InputHelper.readLine("").trim()));
                     }
 
                     if (roadDAO.addRoad(road)) 
@@ -147,17 +145,17 @@ public class Main
                 case 3 -> 
                 {
                     System.out.print("Work No: ");
-                    String workNo = SCANNER.nextLine().trim();
+                    String workNo = InputHelper.readLine("").trim();
                     System.out.print("Hazard No: ");
-                    String hazardNo = SCANNER.nextLine().trim();
+                    String hazardNo = InputHelper.readLine("").trim();
                     System.out.print("Contractor No: ");
-                    String contNo = SCANNER.nextLine().trim();
+                    String contNo = InputHelper.readLine("").trim();
                     System.out.print("Issue Date (YYYY-MM-DD): ");
-                    LocalDate issueDt = LocalDate.parse(SCANNER.nextLine().trim());
+                    LocalDate issueDt = LocalDate.parse(InputHelper.readLine("").trim());
                     System.out.print("Target Date (YYYY-MM-DD): ");
-                    LocalDate targetDt = LocalDate.parse(SCANNER.nextLine().trim());
+                    LocalDate targetDt = LocalDate.parse(InputHelper.readLine("").trim());
                     System.out.print("Scope: ");
-                    String scope = SCANNER.nextLine().trim();
+                    String scope = InputHelper.readLine("").trim();
 
                     WorkOrder wo = new WorkOrder(workNo, hazardNo, contNo, issueDt, targetDt, scope);
                     if (workOrderDAO.addWorkOrder(wo)) 
@@ -169,19 +167,19 @@ public class Main
                 case 4 -> 
                 {
                     System.out.print("Check No: ");
-                    String checkNo = SCANNER.nextLine().trim();
+                    String checkNo = InputHelper.readLine("").trim();
                     System.out.print("Bridge Road No: ");
-                    String roadNo = SCANNER.nextLine().trim();
+                    String roadNo = InputHelper.readLine("").trim();
                     System.out.print("Check Date (YYYY-MM-DD): ");
-                    LocalDate checkDt = LocalDate.parse(SCANNER.nextLine().trim());
+                    LocalDate checkDt = LocalDate.parse(InputHelper.readLine("").trim());
                     System.out.print("Checked By: ");
-                    String checkBy = SCANNER.nextLine().trim();
+                    String checkBy = InputHelper.readLine("").trim();
                     System.out.print("Joint Condition (Concern, NoConcern, Unknown): ");
-                    BridgeCheck.ConditionStatus jc = BridgeCheck.ConditionStatus.valueOf(SCANNER.nextLine().trim());
+                    BridgeCheck.ConditionStatus jc = BridgeCheck.ConditionStatus.valueOf(InputHelper.readLine("").trim());
                     System.out.print("Bearing Condition (Concern, NoConcern, Unknown): ");
-                    BridgeCheck.ConditionStatus bc = BridgeCheck.ConditionStatus.valueOf(SCANNER.nextLine().trim());
+                    BridgeCheck.ConditionStatus bc = BridgeCheck.ConditionStatus.valueOf(InputHelper.readLine("").trim());
                     System.out.print("Notes: ");
-                    String notes = SCANNER.nextLine().trim();
+                    String notes = InputHelper.readLine("").trim();
 
                     BridgeCheck check = new BridgeCheck(checkNo, roadNo, checkDt, checkBy, jc, bc, notes);
                     if (bridgeCheckDAO.addBridgeCheck(check)) 
@@ -193,7 +191,7 @@ public class Main
                 case 5 -> 
                 {
                     System.out.print("Bridge Road Number (or blank): ");
-                    String roadNo = SCANNER.nextLine().trim();
+                    String roadNo = InputHelper.readLine("").trim();
                     String roadNoFilter = null;
                     if (!roadNo.isEmpty()) 
                         roadNoFilter = roadNo;
@@ -218,10 +216,10 @@ public class Main
         System.out.println("\n<<< Hazard Reports by Road Asset >>>");
         System.out.print("Start Date (YYYY-MM-DD): ");
         
-        LocalDate startDate = LocalDate.parse(SCANNER.nextLine().trim());
+        LocalDate startDate = LocalDate.parse(InputHelper.readLine("").trim());
         System.out.print("End Date (YYYY-MM-DD): ");
         
-        LocalDate endDate = LocalDate.parse(SCANNER.nextLine().trim());
+        LocalDate endDate = LocalDate.parse(InputHelper.readLine("").trim());
         int minCount = InputHelper.getInt("Minimum Hazard Count: ");
 
         Report2Filter filter = new Report2Filter(startDate, endDate, minCount);
