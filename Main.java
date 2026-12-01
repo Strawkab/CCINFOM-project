@@ -35,7 +35,10 @@ public class Main {
                 hazardMenu();
             }
             case 4 -> {
-                // Work-log Management
+                WorkLogManagement workLogs =
+                new WorkLogManagement(SCANNER);
+
+                workLogs.run();
             }
             case 5 -> exit = true;
             default -> System.out.println("Invalid choice. Please try again.");
